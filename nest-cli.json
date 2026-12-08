@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/api-gateway/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/api-gateway",
+  "projects": {
+    "community-service": {
+      "type": "application",
+      "root": "apps/community-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/community-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/community-service/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "../../../libs/proto/src/*.proto",
+            "outDir": "dist/apps/community-service",
+            "watchAssets": true
+          }
+        ]
+      }
+    },
+    "frontend": {
+      "type": "application",
+      "root": "apps/frontend",
+      "entryFile": "main",
+      "sourceRoot": "apps/frontend/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/frontend/tsconfig.app.json"
+      }
+    },
+    "plat-admin-service": {
+      "type": "application",
+      "root": "apps/plat-admin-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/plat-admin-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/plat-admin-service/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "../../../libs/proto/src/*.proto",
+            "outDir": "dist/apps/plat-admin-service",
+            "watchAssets": true
+          }
+        ]
+      }
+    },
+
+    "user-service": {
+      "type": "application",
+      "root": "apps/user-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/user-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/user-service/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "../../../libs/proto/src/*.proto",
+            "outDir": "dist/apps/user-service",
+            "watchAssets": true
+          }
+        ]
+      }
+    },
+    "event-storage": {
+      "type": "application",
+      "root": "apps/event-storage",
+      "entryFile": "main",
+      "sourceRoot": "apps/event-storage/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/event-storage/tsconfig.app.json"
+      }
+    },
+    "api-gateway": {
+      "type": "application",
+      "root": "apps/api-gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-gateway/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "../../../libs/proto/src/*.proto",
+            "outDir": "dist/apps/api-gateway",
+            "watchAssets": true
+          }
+        ]
+      }
+    },
+    "auth": {
+      "type": "library",
+      "root": "libs/auth",
+      "entryFile": "index",
+      "sourceRoot": "libs/auth/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/auth/tsconfig.lib.json"
+      }
+    },
+    "proto": {
+      "type": "library",
+      "root": "libs/proto",
+      "entryFile": "index",
+      "sourceRoot": "libs/proto/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/proto/tsconfig.lib.json",
+        "assets": [{ "include": "**/*.proto", "watchAssets": true }]
+      }
+    },
+    "shared": {
+      "type": "library",
+      "root": "libs/shared",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared/tsconfig.lib.json"
+      }
+    }
+  }
+}

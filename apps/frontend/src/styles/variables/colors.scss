@@ -1,0 +1,53 @@
+// ============================================
+// PALETA DE COLORES - ESTILO LINKEDIN
+// ============================================
+
+// Color primario (LinkedIn blue)
+$primary: #0a66c2;
+$primary-hover: #004182;
+$primary-light: #70b5f9;
+
+// Colores neutros
+$neutral: #000000;
+$neutral-600: #666666;
+$neutral-500: #86888a;
+$neutral-400: #b0b0b0;
+$neutral-300: #d0d0d0;
+$neutral-200: #e0e0e0;
+$neutral-100: #f3f2ef;
+$base-100: #ffffff;
+
+// Colores semánticos
+$success: #057642;
+$warning: #915907;
+$error: #cc1016;
+$info: #0a66c2;
+
+// Fondos
+$bg-primary: #ffffff;
+$bg-secondary: #f3f2ef;
+$bg-tertiary: #eef3f8;
+
+// Bordes
+$border-color: #e0e0e0;
+$border-light: #f0f0f0;
+
+// Sombras sutiles
+$shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+// Texto
+$text-primary: #000000;
+$text-secondary: #666666;
+$text-tertiary: #86888a;
+$text-link: #0a66c2;
+
+// Colores para modo oscuro (simplificado)
+$dark-bg: #1b1f23;
+$dark-text: #ffffff;
+$dark-border: #313335;
+
+// Legacy (para compatibilidad)
+$secondary: #0a66c2;
+$accent: #057642;

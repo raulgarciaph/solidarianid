@@ -1,0 +1,119 @@
+<nav class="main-nav sticky">
+  <div class="main-nav__container">
+    <!-- Logo -->
+    <a href="/home" class="main-nav__logo">
+      <img src="/images/community-hero.jpg" alt="SolidarianID" class="main-nav__logo-img" />
+      <span>SolidarianID</span>
+    </a>
+    
+    <!-- Menu Desktop -->
+    <div class="main-nav__menu">
+      <a href="/home" class="main-nav__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a href="/admin/login" class="main-nav__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11 17H5V5h8V3H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h6v2l3-3-3-3v2z"/>
+        </svg>
+        <span>Iniciar Sesión</span>
+      </a>
+      <a href="/admin/register" class="main-nav__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 4c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm9 0c-.29 0-.74.01-1.14.1 2.97 1.26 4.41 3.02 4.41 4.9V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+        </svg>
+        <span>Registrarse</span>
+      </a>
+      <a href="/admin/dashboard" class="main-nav__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4-2h2v20h-2zm4 4h2v16h-2z"/>
+        </svg>
+        <span>Panel de Control</span>
+      </a>
+    </div>
+
+    <!-- Botones de acción y toggle móvil -->
+    <div class="main-nav__actions">
+      <!-- Toggle de tema -->
+      <button class="main-nav__toggle" id="theme-toggle" title="Cambiar tema" style="display: flex;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M21.64,13a1,1,0,0,0-1.05-.14,8,8,0,0,1-3.36.9,8.05,8.05,0,0,1-2.36-.32,8,8,0,0,1-3-2.37A8.15,8.15,0,0,1,9.9,8.4a8,8,0,0,1,3.34-1,1,1,0,0,0,.72-1.35A10,10,0,0,0,8,3.9a10,10,0,0,0-5,18.08A9.76,9.76,0,0,0,8,23h.5a10,10,0,0,0,10-10A9.89,9.89,0,0,0,21.64,13Z"/>
+        </svg>
+      </button>
+      
+      <!-- Toggle menú móvil -->
+      <div class="dropdown">
+        <button class="main-nav__toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Menú móvil -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu__panel">
+    <header class="mobile-menu__header">
+      <span style="font-weight: 600; color: var(--neutral);">Menú</span>
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Cerrar menú">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+    <nav class="mobile-menu__nav">
+      <a href="/home" class="mobile-menu__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a href="/admin/login" class="mobile-menu__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11 17H5V5h8V3H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h6v2l3-3-3-3v2z"/>
+        </svg>
+        <span>Iniciar Sesión</span>
+      </a>
+      <a href="/admin/register" class="mobile-menu__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 4c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm9 0c-.29 0-.74.01-1.14.1 2.97 1.26 4.41 3.02 4.41 4.9V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+        </svg>
+        <span>Registrarse</span>
+      </a>
+      <a href="/admin/dashboard" class="mobile-menu__link">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4-2h2v20h-2zm4 4h2v16h-2z"/>
+        </svg>
+        <span>Panel de Control</span>
+      </a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // Toggle menú móvil
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+  if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('is-open');
+    });
+
+    mobileMenuClose?.addEventListener('click', () => {
+      mobileMenu.classList.remove('is-open');
+    });
+
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('is-open');
+      }
+    });
+  }
+</script>

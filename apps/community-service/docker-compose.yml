@@ -1,0 +1,71 @@
+services:
+  # --- MongoDB ---
+  mongo_db:
+    image: mongo:latest
+    container_name: SolidarianID_Community_Service_Mongo
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - '27018:27017'
+    volumes:
+      - communities_mongo_data:/data/db
+      - ./docker-config/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - community_service_network
+      - solidarian_network
+
+  # --- Redis ---
+  redis:
+    image: redis:latest
+    container_name: SolidarianID_Community_Service_Redis
+    restart: always
+    ports:
+      - '6380:6379'
+    volumes:
+      - communities_redis_data:/data
+    command: ['redis-server', '--appendonly', 'yes']
+    networks:
+      - community_service_network
+      - solidarian_network
+
+  # --- Neo4j ---
+  neo4j_db:
+    image: neo4j:5.15.0
+    container_name: SolidarianID_Community_Service_Neo4j
+    restart: always
+    ports:
+      - '7474:7474'
+      - '7687:7687'
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER}/${NEO4J_PASSWORD}
+      - NEO4J_dbms_memory_pagecache_size=512M
+    entrypoint:
+      [
+        'bash',
+        '-c',
+        'rm -f /var/lib/neo4j/run/neo4j.pid && /startup/docker-entrypoint.sh neo4j',
+      ]
+    volumes:
+      - communities_neo4j_data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'wget --spider -q localhost:7474 || exit 1']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - community_service_network
+      - solidarian_network
+
+volumes:
+  communities_mongo_data:
+  communities_redis_data:
+  communities_neo4j_data:
+
+networks:
+  community_service_network:
+    driver: bridge
+  solidarian_network:
+    name: solidarian_network
+    external: true

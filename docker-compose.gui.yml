@@ -1,0 +1,72 @@
+services:
+  # ===============================
+  # DATABASE GUIs
+  # ===============================
+
+  # --- phpMyAdmin (accede a ambos MySQL) ---
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: solidarian_phpmyadmin
+    restart: always
+    ports:
+      - '8080:80'
+    environment:
+      - PMA_HOSTS=SolidarianID_User_Service_MySQL,SolidarianID_Admin_Service_MySQL
+      - PMA_PORTS=3306,3306
+      - PMA_USER=${PMA_USER:-root}
+      - PMA_PASSWORD=${PMA_PASSWORD:-root}
+    networks:
+      - solidarian_network
+
+  # --- Mongo Express para User Service ---
+  mongo_express_user:
+    image: mongo-express:latest
+    container_name: solidarian_mongo_express_user
+    restart: always
+    ports:
+      - '8081:8081'
+    environment:
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=${ME_MONGO_ADMIN_USER:-root}
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=${ME_MONGO_ADMIN_PASS:-rootpassword}
+      - ME_CONFIG_MONGODB_URL=mongodb://${ME_MONGO_ADMIN_USER:-root}:${ME_MONGO_ADMIN_PASS:-rootpassword}@SolidarianID_User_Service_Mongo:27017/
+      - ME_CONFIG_BASICAUTH_USERNAME=${ME_BASICAUTH_USER:-admin}
+      - ME_CONFIG_BASICAUTH_PASSWORD=${ME_BASICAUTH_PASS:-admin123}
+    networks:
+      - solidarian_network
+
+  # --- Mongo Express para Community Service ---
+  mongo_express_communities:
+    image: mongo-express:latest
+    container_name: solidarian_mongo_express_communities
+    restart: always
+    ports:
+      - '8083:8081'
+    environment:
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=${ME_MONGO_ADMIN_USER:-root}
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=${ME_MONGO_ADMIN_PASS:-rootpassword}
+      - ME_CONFIG_MONGODB_URL=mongodb://${ME_MONGO_ADMIN_USER:-root}:${ME_MONGO_ADMIN_PASS:-rootpassword}@SolidarianID_Community_Service_Mongo:27017/
+      - ME_CONFIG_BASICAUTH_USERNAME=${ME_BASICAUTH_USER:-admin}
+      - ME_CONFIG_BASICAUTH_PASSWORD=${ME_BASICAUTH_PASS:-admin123}
+    networks:
+      - solidarian_network
+
+  # --- RedisInsight (puede conectarse a ambos Redis) ---
+  redis_insight:
+    image: redis/redisinsight:latest
+    container_name: solidarian_redis_insight
+    restart: always
+    ports:
+      - '8082:5540'
+    volumes:
+      - redis_insight_data:/data
+    networks:
+      - solidarian_network
+
+networks:
+  solidarian_network:
+    name: solidarian_network
+    external: true
+
+volumes:
+  redis_insight_data:
+    name: solidarianid_redis_insight_data

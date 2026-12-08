@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS `user-service`;
+CREATE DATABASE IF NOT EXISTS `plat-admin-service`;

@@ -1,0 +1,531 @@
+// ============================================
+// COMPONENTES DE FORMULARIOS - ESTILO LINKEDIN
+// ============================================
+
+// Contenedor de formulario
+.form-container {
+  background-color: $bg-primary;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: rem(24);
+  max-width: rem(400);
+  width: 100%;
+  margin: 0 auto;
+
+  @include sm {
+    padding: rem(32);
+  }
+}
+
+// Header del formulario
+.form-header {
+  text-align: center;
+  margin-bottom: rem(24);
+
+  &__logo {
+    width: rem(56);
+    height: rem(56);
+    border-radius: 8px;
+    @include flex(row, center, center);
+    background-color: $primary;
+    margin: 0 auto rem(16);
+    color: white;
+    font-size: rem(24);
+  }
+
+  &__title {
+    font-size: $fs-2xl;
+    font-weight: $fw-semibold;
+    color: $text-primary;
+    margin-bottom: rem(4);
+  }
+
+  &__subtitle {
+    font-size: $fs-sm;
+    color: $text-secondary;
+  }
+}
+
+// Grupo de campo de formulario
+.form-field {
+  margin-bottom: rem(20);
+
+  &__label {
+    display: block;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $text-primary;
+    margin-bottom: rem(4);
+
+    .required {
+      color: $error;
+      margin-left: rem(2);
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: rem(10) rem(12);
+    font-size: $fs-base;
+    font-family: $font-family-base;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    background-color: $bg-primary;
+    color: $text-primary;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 1px $primary;
+    }
+
+    &::placeholder {
+      color: $text-tertiary;
+    }
+
+    &.border-success {
+      border-color: $success;
+
+      &:focus {
+        border-color: $success;
+        box-shadow: 0 0 0 1px $success;
+      }
+    }
+
+    &.border-error {
+      border-color: $error;
+
+      &:focus {
+        border-color: $error;
+        box-shadow: 0 0 0 1px $error;
+      }
+    }
+  }
+
+  &__textarea {
+    width: 100%;
+    padding: rem(10) rem(12);
+    font-size: $fs-base;
+    font-family: $font-family-base;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    min-height: rem(100);
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 1px $primary;
+    }
+  }
+
+  &__select {
+    width: 100%;
+    padding: rem(10) rem(12);
+    font-size: $fs-base;
+    font-family: $font-family-base;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    appearance: none;
+    background-color: $bg-primary;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right rem(12) center;
+    padding-right: rem(40);
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 1px $primary;
+    }
+  }
+
+  &__error {
+    display: block;
+    font-size: $fs-sm;
+    color: $error;
+    margin-top: rem(4);
+    @include flex(row, flex-start, center, rem(4));
+
+    &.hidden {
+      display: none;
+    }
+
+    svg {
+      width: rem(14);
+      height: rem(14);
+      flex-shrink: 0;
+    }
+  }
+
+  &__hint {
+    display: block;
+    font-size: $fs-xs;
+    color: tint($neutral, 40%);
+    margin-top: rem(6);
+
+    @include dark {
+      color: rgba($dark-text, 0.5);
+    }
+  }
+
+  // Estados
+  &--error {
+    .form-field__input,
+    .form-field__textarea,
+    .form-field__select {
+      border-color: $error;
+
+      &:focus {
+        border-color: $error;
+        box-shadow: 0 0 0 3px rgba($error, 0.1);
+      }
+    }
+  }
+
+  &--success {
+    .form-field__input,
+    .form-field__textarea,
+    .form-field__select {
+      border-color: $success;
+
+      &:focus {
+        border-color: $success;
+        box-shadow: 0 0 0 3px rgba($success, 0.1);
+      }
+    }
+  }
+}
+
+// Input con icono
+.input-with-icon {
+  position: relative;
+
+  &__icon {
+    position: absolute;
+    left: rem(16);
+    top: 50%;
+    transform: translateY(-50%);
+    color: tint($neutral, 40%);
+    pointer-events: none;
+    @include transition(color);
+
+    svg {
+      width: rem(18);
+      height: rem(18);
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: rem(10) rem(12) rem(10) rem(40);
+    font-size: $fs-base;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 1px $primary;
+    }
+
+    &.border-success {
+      border-color: $success;
+
+      &:focus {
+        border-color: $success;
+        box-shadow: 0 0 0 1px $success;
+      }
+    }
+
+    &.border-error {
+      border-color: $error;
+
+      &:focus {
+        border-color: $error;
+        box-shadow: 0 0 0 1px $error;
+      }
+    }
+  }
+
+  &:focus-within .input-with-icon__icon {
+    color: $primary;
+  }
+}
+
+// Checkbox y Radio personalizados
+.form-checkbox,
+.form-radio {
+  @include flex(row, flex-start, center, rem(8));
+  cursor: pointer;
+
+  &__input {
+    width: rem(16);
+    height: rem(16);
+    appearance: none;
+    border: 1px solid $border-color;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    background-color: $bg-primary;
+
+    &:checked {
+      background-color: $primary;
+      border-color: $primary;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: rem(4);
+        height: rem(8);
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: translate(-50%, -60%) rotate(45deg);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($primary, 0.2);
+    }
+  }
+
+  &__label {
+    font-size: $fs-sm;
+    color: $text-primary;
+  }
+}
+
+.form-radio__input {
+  border-radius: 50%;
+
+  &:checked::after {
+    width: rem(6);
+    height: rem(6);
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// Botones de formulario
+.form-actions {
+  @include flex(column, center, stretch, rem(12));
+  margin-top: rem(24);
+
+  @include sm {
+    @include flex(row, center, center, rem(12));
+  }
+}
+
+// Botón primario del formulario - ESTILO LINKEDIN
+.form-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(8);
+  padding: rem(10) rem(24);
+  font-size: $fs-base;
+  font-weight: $fw-semibold;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  text-decoration: none;
+  border: none;
+  width: 100%;
+
+  @include sm {
+    width: auto;
+    min-width: rem(140);
+  }
+
+  svg {
+    width: rem(18);
+    height: rem(18);
+  }
+
+  &--primary {
+    background-color: $primary;
+    color: white;
+
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+
+  &--secondary {
+    background-color: $bg-tertiary;
+    color: $text-primary;
+
+    &:hover {
+      background-color: darken($bg-tertiary, 5%);
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border: 1px solid $primary;
+    color: $primary;
+
+    &:hover {
+      background-color: rgba($primary, 0.08);
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: $text-primary;
+    border: 1px solid $border-color;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+      border-color: $text-secondary;
+    }
+  }
+
+  &--full {
+    width: 100%;
+  }
+
+  // Estado de carga
+  &--loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      @include center-absolute;
+      @include circle(rem(20));
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      animation: spin 600ms linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+// Divisor de formulario
+.form-divider {
+  @include flex(row, center, center, rem(16));
+  margin: rem(28) 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #e5e7eb;
+
+    @include dark {
+      background-color: $dark-border;
+    }
+  }
+
+  &__text {
+    font-size: $fs-sm;
+    color: tint($neutral, 40%);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    @include dark {
+      color: rgba($dark-text, 0.5);
+    }
+  }
+}
+
+// Footer del formulario
+.form-footer {
+  text-align: center;
+  margin-top: rem(28);
+  padding-top: rem(28);
+  border-top: 1px solid #e5e7eb;
+
+  @include dark {
+    border-top-color: $dark-border;
+  }
+
+  &__text {
+    font-size: $fs-sm;
+    color: tint($neutral, 30%);
+
+    @include dark {
+      color: rgba($dark-text, 0.6);
+    }
+  }
+
+  &__link {
+    color: $primary;
+    font-weight: $fw-semibold;
+    text-decoration: none;
+    @include transition(color);
+
+    &:hover {
+      color: shade($primary, 15%);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Alerta dentro del formulario
+.form-alert {
+  @include rounded(lg);
+  padding: rem(16);
+  margin-bottom: rem(24);
+  @include flex(row, flex-start, flex-start, rem(12));
+
+  &__icon {
+    flex-shrink: 0;
+    width: rem(20);
+    height: rem(20);
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__title {
+    font-weight: $fw-semibold;
+    margin-bottom: rem(4);
+  }
+
+  &__message {
+    font-size: $fs-sm;
+  }
+
+  &--error {
+    background-color: tint($error, 90%);
+    border: 1px solid tint($error, 70%);
+    color: shade($error, 20%);
+  }
+
+  &--success {
+    background-color: tint($success, 90%);
+    border: 1px solid tint($success, 70%);
+    color: shade($success, 20%);
+  }
+
+  &--warning {
+    background-color: tint($warning, 85%);
+    border: 1px solid tint($warning, 60%);
+    color: shade($warning, 30%);
+  }
+
+  &--info {
+    background-color: tint($info, 90%);
+    border: 1px solid tint($info, 70%);
+    color: shade($info, 20%);
+  }
+}

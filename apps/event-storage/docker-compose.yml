@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  kurrentdb:
+    image: docker.kurrent.io/kurrent-latest/kurrentdb:latest
+    container_name: event_storage_kurrentdb
+    restart: unless-stopped
+    ports:
+      - "2113:2113"
+    command: --insecure --run-projections=All --enable-atom-pub-over-http
+    volumes:
+      - kurrentdb_data:/var/lib/kurrentdb
+    networks:
+      - event-storage-network
+      - solidarian_network
+
+networks:
+  event-storage-network:
+    name: event-storage-network
+    driver: bridge
+  solidarian_network:
+    name: solidarian_network
+    external: true
+
+volumes:
+  kurrentdb_data:
+    name: event_storage_kurrentdb_data

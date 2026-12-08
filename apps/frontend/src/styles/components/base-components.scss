@@ -1,0 +1,136 @@
+// ============================================
+// COMPONENTES BASE - ESTILO LINKEDIN
+// ============================================
+
+// Botón genérico
+@mixin btn-style-base {
+  display: inline-flex;
+  align-items: center;
+  gap: rem(6);
+  padding: rem(8) rem(16);
+  font-weight: $fw-semibold;
+  font-size: $fs-sm;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  text-decoration: none;
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Botón primario
+.btn-primary {
+  @include btn-style-base;
+  background-color: $primary;
+  color: white;
+  
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+// Botón secundario
+.btn-secondary {
+  @include btn-style-base;
+  background-color: $bg-tertiary;
+  color: $text-primary;
+  
+  &:hover {
+    background-color: darken($bg-tertiary, 5%);
+  }
+}
+
+// Botón de contorno
+.btn-outline {
+  @include btn-style-base;
+  border: 1px solid $primary;
+  color: $primary;
+  background-color: transparent;
+  
+  &:hover {
+    background-color: rgba($primary, 0.08);
+  }
+}
+
+// Formulario base
+.form-group {
+  margin-bottom: rem(16);
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+}
+
+.form-label {
+  font-weight: $fw-medium;
+  font-size: $fs-sm;
+  color: $text-primary;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  padding: rem(10) rem(12);
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  font-family: $font-family-base;
+  font-size: $fs-base;
+  background-color: $bg-primary;
+  color: $text-primary;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+  }
+  
+  &:disabled {
+    background-color: $bg-secondary;
+    cursor: not-allowed;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: rem(100);
+}
+
+.form-error {
+  color: $error;
+  font-size: $fs-sm;
+}
+
+// Tarjeta componente - estilo LinkedIn
+.card {
+  background-color: $bg-primary;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: rem(16);
+}
+
+// Contenedor responsive
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 rem(16);
+  
+  @include sm {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  
+  @include md {
+    max-width: 768px;
+  }
+  
+  @include lg {
+    max-width: 1024px;
+  }
+  
+  @include xl {
+    max-width: 1128px;
+  }
+}

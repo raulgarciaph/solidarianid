@@ -1,0 +1,527 @@
+<div class="page-container">
+  <header class="hero-compact">
+    <div class="section-container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h1 class="hero-title">{{pageTitle}}</h1>
+          <p class="hero-subtitle">Panel de administración y estadísticas de la plataforma</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/admin/community-requests" class="form-btn form-btn--primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Solicitudes de Comunidad
+          </a>
+          <a href="/admin/register" class="form-btn form-btn--outline" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+            Nuevo Admin
+          </a>
+          <button id="exportPdfBtn" class="form-btn form-btn--ghost" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Exportar PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section section--light">
+    <div class="section-container">
+      <div class="content-grid--4" style="margin-bottom: 3rem;">
+        <article class="stat-card stat-card--primary animate-fadeInUp stagger-1">
+          <span class="stat-card__label">Comunidades</span>
+          <span class="stat-card__value" id="statCommunities">{{stats.communities.communities}}</span>
+          <span class="stat-card__change">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            {{stats.communities.members}} miembros
+          </span>
+        </article>
+
+        <article class="stat-card stat-card--secondary animate-fadeInUp stagger-2">
+          <span class="stat-card__label">Causas</span>
+          <span class="stat-card__value" id="statCauses">{{stats.communities.causes}}</span>
+          <span class="stat-card__change">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            ODS activos
+          </span>
+        </article>
+
+        <article class="stat-card stat-card--accent animate-fadeInUp stagger-3">
+          <span class="stat-card__label">Acciones</span>
+          <span class="stat-card__value" id="statActions">{{stats.communities.actions}}</span>
+          <span class="stat-card__change">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Solidarias
+          </span>
+        </article>
+
+        <article class="stat-card stat-card--warning animate-fadeInUp stagger-4">
+          <span class="stat-card__label">Usuarios Miembros</span>
+          <span class="stat-card__value" id="statUsers">{{stats.users.total}}</span>
+          <span class="stat-card__change">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 14l5-5 5 5H7z"/>
+            </svg>
+            +{{stats.users.thisMonth}} este mes
+          </span>
+        </article>
+      </div>
+
+      <div class="content-grid--2" style="margin-bottom: 3rem;">
+        <article class="chart-card animate-fadeInUp stagger-5">
+          <header class="chart-card__header">
+            <h2 class="chart-card__title">Distribución de Actividades</h2>
+            <span class="status-badge status-badge--info">Comunidades • Causas • Acciones</span>
+          </header>
+          <div class="chart-card__body" style="height: 300px;">
+            <canvas id="activitiesChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card animate-fadeInUp stagger-6">
+          <header class="chart-card__header">
+            <h2 class="chart-card__title">Tipos de Usuarios</h2>
+            <span class="status-badge status-badge--success">Miembros vs Administradores</span>
+          </header>
+          <div class="chart-card__body" style="height: 300px;">
+            <canvas id="userTypesChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card animate-fadeInUp stagger-7">
+          <header class="chart-card__header">
+            <h2 class="chart-card__title">Evolución de Registros</h2>
+            <span class="status-badge status-badge--primary">Últimos 6 meses</span>
+          </header>
+          <div class="chart-card__body" style="height: 300px;">
+            <canvas id="registrationsChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card animate-fadeInUp stagger-8">
+          <header class="chart-card__header">
+            <h2 class="chart-card__title">Objetivos de Desarrollo Sostenible</h2>
+            <span class="status-badge status-badge--warning">Distribución ODS</span>
+          </header>
+          <div class="chart-card__body" style="height: 300px;">
+            <canvas id="odsChart"></canvas>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script>
+
+  const statsData = {
+    communities: {{{json stats.communities}}},
+    users: {{{json stats.users}}},
+    administrators: {{{json stats.administrators}}}
+  };
+
+  const odsLabels = {
+    'NO_POVERTY': 'Fin de la Pobreza',
+    'ZERO_HUNGER': 'Hambre Cero',
+    'GOOD_HEALTH': 'Salud y Bienestar',
+    'QUALITY_EDUCATION': 'Educación de Calidad',
+    'GENDER_EQUALITY': 'Igualdad de Género',
+    'CLEAN_WATER': 'Agua Limpia',
+    'AFFORDABLE_ENERGY': 'Energía Asequible',
+    'DECENT_WORK': 'Trabajo Decente',
+    'INDUSTRY_INNOVATION': 'Industria e Innovación',
+    'REDUCED_INEQUALITIES': 'Reducir Desigualdades',
+    'SUSTAINABLE_CITIES': 'Ciudades Sostenibles',
+    'RESPONSIBLE_CONSUMPTION': 'Consumo Responsable',
+    'CLIMATE_ACTION': 'Acción por el Clima',
+    'LIFE_BELOW_WATER': 'Vida Submarina',
+    'LIFE_ON_LAND': 'Vida Terrestre',
+    'PEACE_JUSTICE': 'Paz y Justicia',
+    'PARTNERSHIPS_FOR_THE_GOALS': 'Alianzas'
+  };
+
+  const odsColors = {
+    'NO_POVERTY': '#E5243B',
+    'ZERO_HUNGER': '#DDA63A',
+    'GOOD_HEALTH': '#4C9F38',
+    'QUALITY_EDUCATION': '#C5192D',
+    'GENDER_EQUALITY': '#FF3A21',
+    'CLEAN_WATER': '#26BDE2',
+    'AFFORDABLE_ENERGY': '#FCC30B',
+    'DECENT_WORK': '#A21942',
+    'INDUSTRY_INNOVATION': '#FD6925',
+    'REDUCED_INEQUALITIES': '#DD1367',
+    'SUSTAINABLE_CITIES': '#FD9D24',
+    'RESPONSIBLE_CONSUMPTION': '#BF8B2E',
+    'CLIMATE_ACTION': '#3F7E44',
+    'LIFE_BELOW_WATER': '#0A97D9',
+    'LIFE_ON_LAND': '#56C02B',
+    'PEACE_JUSTICE': '#00689D',
+    'PARTNERSHIPS_FOR_THE_GOALS': '#19486A'
+  };
+
+  // ========================================
+  // 1. GRÁFICO DE QUESO
+  // ========================================
+  const activitiesCtx = document.getElementById('activitiesChart').getContext('2d');
+  const activitiesChart = new Chart(activitiesCtx, {
+    type: 'pie',
+    data: {
+      labels: ['Comunidades', 'Causas', 'Acciones'],
+      datasets: [{
+        data: [
+          statsData.communities?.communities || 0,
+          statsData.communities?.causes || 0,
+          statsData.communities?.actions || 0
+        ],
+        backgroundColor: [
+          '#3b82f6',
+          '#9333ea',
+          '#37cdbe'
+        ],
+        borderColor: '#ffffff',
+        borderWidth: 3,
+        hoverBorderWidth: 4,
+        hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            padding: 20,
+            usePointStyle: true,
+            pointStyle: 'circle',
+            font: { size: 12, weight: '500' }
+          }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: 12,
+          titleFont: { size: 14 },
+          bodyFont: { size: 13 },
+          callbacks: {
+            label: function(context) {
+              const total = context.dataset.data.reduce((a, b) => a + b, 0);
+              const percentage = total > 0 ? ((context.raw / total) * 100).toFixed(1) : 0;
+              return `${context.label}: ${context.raw} (${percentage}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // ========================================
+  // 2. GRÁFICO DE BARRAS
+  // ========================================
+  const userTypesCtx = document.getElementById('userTypesChart').getContext('2d');
+  
+  const membersCount = statsData.communities?.userStats?.members || statsData.communities?.members || 0;
+  const adminsCount = statsData.communities?.userStats?.admins || statsData.communities?.admins || statsData.administrators?.total || 0;
+  
+  const userTypesChart = new Chart(userTypesCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Miembros', 'Administradores'],
+      datasets: [{
+        label: 'Cantidad',
+        data: [membersCount, adminsCount],
+        backgroundColor: [
+          'rgba(59, 130, 246, 0.8)', 
+          'rgba(245, 158, 11, 0.8)'   
+        ],
+        borderColor: [
+          '#3b82f6',
+          '#f59e0b'
+        ],
+        borderWidth: 2,
+        borderRadius: 8,
+        borderSkipped: false,
+        barThickness: 80
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'x',
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: 12,
+          callbacks: {
+            label: function(context) {
+              return `Total: ${context.raw} usuarios`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: {
+            color: 'rgba(0, 0, 0, 0.05)'
+          },
+          ticks: {
+            stepSize: 1,
+            font: { weight: '500' }
+          }
+        },
+        x: {
+          grid: {
+            display: false
+          },
+          ticks: {
+            font: { weight: '600', size: 12 }
+          }
+        }
+      }
+    }
+  });
+
+  // ========================================
+  // 3. GRÁFICO DE LÍNEA
+  // ========================================
+  const registrationsCtx = document.getElementById('registrationsChart').getContext('2d');
+  
+  // Preparar datos de registros por mes
+  const registrationsByMonth = statsData.users?.registrationsByMonth || [];
+  const monthLabels = registrationsByMonth.map(r => r.month);
+  const registrationData = registrationsByMonth.map(r => r.count);
+
+  const hasRegistrationData = registrationData.length > 0;
+  const displayLabels = hasRegistrationData ? monthLabels : ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'];
+  const displayData = hasRegistrationData ? registrationData : [0, 0, 0, 0, 0, 0];
+
+  const registrationsChart = new Chart(registrationsCtx, {
+    type: 'line',
+    data: {
+      labels: displayLabels,
+      datasets: [{
+        label: 'Nuevos Usuarios',
+        data: displayData,
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+        borderWidth: 3,
+        tension: 0.4,
+        fill: true,
+        pointRadius: 6,
+        pointBackgroundColor: '#3b82f6',
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 3,
+        pointHoverRadius: 8,
+        pointHoverBorderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: 12,
+          callbacks: {
+            label: function(context) {
+              return `Registros: ${context.raw}`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: {
+            color: 'rgba(0, 0, 0, 0.05)'
+          },
+          ticks: {
+            stepSize: 1,
+            font: { weight: '500' }
+          }
+        },
+        x: {
+          grid: {
+            display: false
+          },
+          ticks: {
+            font: { weight: '500' }
+          }
+        }
+      },
+      interaction: {
+        intersect: false,
+        mode: 'index'
+      }
+    }
+  });
+
+  // ========================================
+  // 4. GRÁFICO DE QUESO
+  // ========================================
+  const odsCtx = document.getElementById('odsChart').getContext('2d');
+  
+  const odsCounts = statsData.communities?.odsCounts || {};
+  const odsEntries = Object.entries(odsCounts).filter(([_, count]) => count > 0);
+  const odsChartLabels = odsEntries.map(([key, _]) => odsLabels[key] || key);
+  const odsChartData = odsEntries.map(([_, count]) => count);
+  const odsChartColors = odsEntries.map(([key, _]) => odsColors[key] || '#888888');
+
+  const hasOdsData = odsChartData.length > 0;
+
+  const odsChart = new Chart(odsCtx, {
+    type: 'doughnut',
+    data: {
+      labels: hasOdsData ? odsChartLabels : ['Sin datos'],
+      datasets: [{
+        data: hasOdsData ? odsChartData : [1],
+        backgroundColor: hasOdsData ? odsChartColors : ['#e5e7eb'],
+        borderColor: '#ffffff',
+        borderWidth: 3,
+        hoverBorderWidth: 4,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '50%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            padding: 15,
+            usePointStyle: true,
+            pointStyle: 'circle',
+            font: { size: 11, weight: '500' },
+            boxWidth: 12
+          }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: 12,
+          callbacks: {
+            label: function(context) {
+              if (!hasOdsData) return 'No hay causas registradas';
+              const total = context.dataset.data.reduce((a, b) => a + b, 0);
+              const percentage = ((context.raw / total) * 100).toFixed(1);
+              return `${context.label}: ${context.raw} causas (${percentage}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // ========================================
+  // EXPORTAR A PDF
+  // ========================================
+  document.getElementById('exportPdfBtn').addEventListener('click', async function() {
+    const btn = this;
+    btn.disabled = true;
+    btn.innerHTML = `
+      <svg width="20" height="20" class="animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+      </svg>
+      Generando...
+    `;
+
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      
+      pdf.setFontSize(22);
+      pdf.setTextColor(59, 130, 246);
+      pdf.text('SolidarianID - Reporte de Dashboard', pageWidth / 2, 20, { align: 'center' });
+
+      pdf.setFontSize(10);
+      pdf.setTextColor(100);
+      pdf.text(`Generado: ${new Date().toLocaleString('es-ES')}`, pageWidth / 2, 28, { align: 'center' });
+
+      pdf.setFontSize(14);
+      pdf.setTextColor(0);
+      pdf.text('Resumen de Estadísticas', 14, 45);
+      
+      pdf.setFontSize(11);
+      const stats = [
+        `Comunidades: ${statsData.communities?.communities || 0}`,
+        `Causas: ${statsData.communities?.causes || 0}`,
+        `Acciones: ${statsData.communities?.actions || 0}`,
+        `Miembros: ${statsData.communities?.members || 0}`,
+        `Usuarios registrados: ${statsData.users?.total || 0}`,
+        `Administradores: ${statsData.administrators?.total || 0}`
+      ];
+      
+      let yPos = 55;
+      stats.forEach(stat => {
+        pdf.text('• ' + stat, 20, yPos);
+        yPos += 8;
+      });
+
+      yPos += 10;
+      pdf.setFontSize(14);
+      pdf.text('Gráficos', 14, yPos);
+      yPos += 10;
+
+      const charts = [
+        { canvas: document.getElementById('activitiesChart'), title: 'Distribución de Actividades' },
+        { canvas: document.getElementById('userTypesChart'), title: 'Tipos de Usuarios' },
+        { canvas: document.getElementById('registrationsChart'), title: 'Evolución de Registros' },
+        { canvas: document.getElementById('odsChart'), title: 'Distribución ODS' }
+      ];
+
+      for (let i = 0; i < charts.length; i++) {
+        if (yPos > 220) {
+          pdf.addPage();
+          yPos = 20;
+        }
+
+        const chartCanvas = charts[i].canvas;
+        const imgData = chartCanvas.toDataURL('image/png', 1.0);
+        
+        pdf.setFontSize(11);
+        pdf.text(charts[i].title, 14, yPos);
+        yPos += 5;
+        
+        pdf.addImage(imgData, 'PNG', 14, yPos, 85, 50);
+        yPos += 60;
+      }
+
+      pdf.save('SolidarianID_Dashboard_' + new Date().toISOString().split('T')[0] + '.pdf');
+      
+    } catch (error) {
+      console.error('Error generando PDF:', error);
+      alert('Error al generar el PDF. Intente nuevamente.');
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = `
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      Exportar PDF
+    `;
+  });
+</script>

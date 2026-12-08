@@ -1,0 +1,265 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type ActionType {
+  description: String!
+  endDate: String!
+  id: ID!
+  name: String!
+  participantCount: Int!
+  startDate: String!
+  type: ActionTypeEnum!
+  ubi: String
+}
+
+enum ActionTypeEnum {
+  DONATION
+  IN_PERSON
+  OTHER
+  REMOTE
+}
+
+type AdminProfilePayload {
+  email: String!
+  fullName: String!
+  id: String!
+  isActive: Boolean!
+  phone: String!
+}
+
+type CauseType {
+  contributorCount: Int!
+  deadline: String
+  description: String!
+  id: ID!
+  name: String!
+  objectives: [String!]!
+  ods: [String!]!
+  status: String!
+  ubi: String
+}
+
+type CommentType {
+  content: String!
+  id: ID!
+  timestamp: String!
+  userID: String!
+  username: String!
+}
+
+type CommunitiesPageType {
+  communities: [CommunityType!]!
+  limit: Int!
+  page: Int!
+  total: Int!
+  totalPages: Int!
+}
+
+type CommunityMemberType {
+  id: ID!
+  isAdmin: Boolean!
+  username: String!
+}
+
+type CommunityStatsType {
+  actions: Int!
+  causes: Int!
+  communities: Int!
+  members: Int!
+}
+
+type CommunityStubType {
+  description: String!
+  id: ID!
+  name: String!
+}
+
+type CommunityType {
+  active: Boolean!
+  bannerUrl: String
+  creationYear: Int
+  description: String!
+  id: ID!
+  memberCount: Int!
+  name: String!
+  ubi: String!
+}
+
+input CreateActionInput {
+  description: String!
+  endDate: String!
+  name: String!
+  startDate: String!
+  type: ActionTypeEnum!
+  ubi: String
+}
+
+input CreateCauseInput {
+  deadline: String!
+  description: String!
+  name: String!
+  objectives: [String!]!
+  ods: [String!]!
+  ubi: String
+}
+
+input CreateCommunityInput {
+  bannerUrl: String
+  description: String!
+  name: String!
+  ubi: String!
+}
+
+input CreateUserInput {
+  """Birthdate in ISO 8601 format"""
+  birthdate: String!
+
+  """Email address of the user"""
+  email: String!
+
+  """First name of the user"""
+  name: String!
+
+  """Password for the account"""
+  password: String!
+
+  """First surname of the user"""
+  surname: String!
+
+  """Second surname of the user (optional)"""
+  surname2: String
+
+  """Unique username (8-40 chars, letters/numbers/._)"""
+  username: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type LoginPayload {
+  accessToken: String!
+  user: AdminProfilePayload!
+}
+
+type Mutation {
+  addAction(causeId: ID!, communityId: ID!, input: CreateActionInput!): ActionType!
+  addCause(communityId: ID!, input: CreateCauseInput!): CauseType!
+  createCommunity(input: CreateCommunityInput!): SuccessType!
+
+  """Create a new user account"""
+  createUser(input: CreateUserInput!): UserLoginPayload!
+  deleteCommunity(id: ID!): SuccessType!
+  joinAction(actionId: ID!, causeId: ID!, communityId: ID!): SuccessType!
+  joinCommunity(communityId: ID!): SuccessType!
+  leaveCommunity(communityId: ID!): SuccessType!
+  login(input: LoginInput!): LoginPayload!
+  removeCause(causeId: ID!, communityId: ID!): SuccessType!
+  removeMember(communityId: ID!, memberId: ID!): SuccessType!
+
+  """
+  Send a comment to a community board. Validates user existence and emits a community.comment.sent Kafka event.
+  """
+  sendComment(input: SendCommentInput!): CommentType!
+
+  """Update the authenticated user's own data"""
+  updateUser(input: UpdateUserInput!): UserType!
+}
+
+type Query {
+  causeActions(causeId: ID!, communityId: ID!): [ActionType!]!
+  communities(limit: Int = 20, page: Int = 1): CommunitiesPageType!
+  community(id: ID!): CommunityType!
+  communityCauses(communityId: ID!): [CauseType!]!
+
+  """Get all comments in a community ordered by timestamp DESC"""
+  communityComments(communityId: ID!, limit: Int = 50, offset: Int = 0): [CommentType!]!
+  communityMembers(communityId: ID!): [CommunityMemberType!]!
+  communityStats: CommunityStatsType!
+
+  """Get a user by their unique ID"""
+  getUserById(id: ID!): UserType!
+
+  """Get a user by their unique username"""
+  getUserByUsername(username: String!): UserType!
+  me: UserType!
+  myCommunities: [CommunityStubType!]!
+  ping: String!
+
+  """Get all comments made by a user ordered by timestamp DESC"""
+  userComments(limit: Int = 50, offset: Int = 0, userId: ID!): [CommentType!]!
+  userLogin(input: LoginInput!): UserLoginPayload!
+}
+
+input SendCommentInput {
+  communityId: ID!
+  content: String!
+}
+
+type Subscription {
+  """Subscribe to new comments in a community"""
+  communityCommentAdded(communityId: ID!): CommentType!
+
+  """Subscribe to new comments made by a user"""
+  userCommentAdded(userId: ID!): CommentType!
+}
+
+type SuccessType {
+  message: String!
+  success: Boolean!
+}
+
+input UpdateUserInput {
+  """Birthdate in ISO 8601 format"""
+  birthdate: String
+
+  """First name of the user"""
+  name: String
+
+  """First surname of the user"""
+  surname: String
+
+  """Second surname of the user (optional)"""
+  surname2: String
+
+  """Unique username (8-40 chars, letters/numbers/._)"""
+  username: String
+}
+
+type UserLoginPayload {
+  accessToken: String!
+  user: UserType!
+}
+
+type UserNameType {
+  """First name of the user"""
+  name: String!
+
+  """First surname of the user"""
+  surname: String!
+
+  """Second surname of the user (optional)"""
+  surname2: String
+}
+
+type UserType {
+  """The birthdate of the user in ISO 8601 format"""
+  birthdate: String!
+
+  """The email address of the user"""
+  email: String!
+
+  """The unique identifier of the user"""
+  id: ID!
+
+  """The name of the user"""
+  name: UserNameType!
+
+  """URL of the user icon (optional)"""
+  userIconUrl: String
+
+  """The unique username of the user"""
+  username: String!
+}

@@ -1,0 +1,367 @@
+// ============================================
+// COMPONENTES DE TABLAS
+// ============================================
+
+// Contenedor de tabla responsive
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  @include rounded(lg);
+  @include shadow(2);
+  background-color: white;
+  
+  @include dark {
+    background-color: $dark-bg;
+  }
+}
+
+// Tabla estilizada
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $fs-sm;
+  
+  &__header {
+    background-color: #f8fafc;
+    
+    @include dark {
+      background-color: shade($dark-bg, 20%);
+    }
+  }
+  
+  &__th {
+    padding: rem(16) rem(20);
+    text-align: left;
+    font-weight: $fw-semibold;
+    color: $neutral;
+    border-bottom: 2px solid #e5e7eb;
+    white-space: nowrap;
+    
+    @include dark {
+      color: $dark-text;
+      border-bottom-color: $dark-border;
+    }
+    
+    &--center {
+      text-align: center;
+    }
+    
+    &--right {
+      text-align: right;
+    }
+  }
+  
+  &__row {
+    @include transition(background-color);
+    
+    &:hover {
+      background-color: rgba($primary, 0.03);
+      
+      @include dark {
+        background-color: rgba(255, 255, 255, 0.02);
+      }
+    }
+    
+    &:not(:last-child) {
+      border-bottom: 1px solid #e5e7eb;
+      
+      @include dark {
+        border-bottom-color: $dark-border;
+      }
+    }
+  }
+  
+  &__td {
+    padding: rem(16) rem(20);
+    color: tint($neutral, 20%);
+    vertical-align: middle;
+    
+    @include dark {
+      color: rgba($dark-text, 0.8);
+    }
+    
+    &--primary {
+      font-weight: $fw-medium;
+      color: $neutral;
+      
+      @include dark {
+        color: $dark-text;
+      }
+    }
+    
+    &--center {
+      text-align: center;
+    }
+    
+    &--right {
+      text-align: right;
+    }
+  }
+  
+  &__actions {
+    @include flex(row, flex-start, center, rem(8));
+  }
+  
+  &__empty {
+    text-align: center;
+    padding: rem(48) rem(20);
+    color: tint($neutral, 40%);
+    
+    @include dark {
+      color: rgba($dark-text, 0.5);
+    }
+    
+    svg {
+      width: rem(48);
+      height: rem(48);
+      margin-bottom: rem(16);
+      opacity: 0.3;
+    }
+    
+    p {
+      font-size: $fs-base;
+    }
+  }
+}
+
+// Botones de acción de tabla
+.table-action-btn {
+  @include square(rem(32));
+  @include flex(row, center, center);
+  @include rounded(md);
+  border: none;
+  cursor: pointer;
+  @include transition(all);
+  font-size: $fs-xs;
+  
+  &--view {
+    background-color: tint($info, 90%);
+    color: $info;
+    
+    &:hover {
+      background-color: tint($info, 80%);
+    }
+  }
+  
+  &--edit {
+    background-color: tint($primary, 90%);
+    color: $primary;
+    
+    &:hover {
+      background-color: tint($primary, 80%);
+    }
+  }
+  
+  &--delete {
+    background-color: tint($error, 90%);
+    color: $error;
+    
+    &:hover {
+      background-color: tint($error, 80%);
+    }
+  }
+  
+  svg {
+    width: rem(16);
+    height: rem(16);
+  }
+}
+
+// Badge/Etiqueta de estado
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: rem(4) rem(12);
+  @include rounded(full);
+  font-size: $fs-xs;
+  font-weight: $fw-medium;
+  
+  &--active,
+  &--success {
+    background-color: tint($success, 85%);
+    color: shade($success, 20%);
+  }
+  
+  &--pending,
+  &--warning {
+    background-color: tint($warning, 85%);
+    color: shade($warning, 30%);
+  }
+  
+  &--inactive,
+  &--error {
+    background-color: tint($error, 85%);
+    color: shade($error, 20%);
+  }
+  
+  &--info {
+    background-color: tint($info, 85%);
+    color: shade($info, 20%);
+  }
+  
+  &::before {
+    content: '';
+    @include circle(rem(6));
+    margin-right: rem(6);
+    background-color: currentColor;
+  }
+}
+
+// Vista de tarjetas para móvil
+.mobile-card-list {
+  display: none;
+  
+  @include sm {
+    display: none;
+  }
+}
+
+.mobile-data-card {
+  @include card-base;
+  padding: rem(20);
+  margin-bottom: rem(16);
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  &__header {
+    @include flex(row, space-between, flex-start);
+    margin-bottom: rem(16);
+  }
+  
+  &__title {
+    font-weight: $fw-semibold;
+    color: $neutral;
+    font-size: $fs-base;
+    
+    @include dark {
+      color: $dark-text;
+    }
+  }
+  
+  &__status {
+    flex-shrink: 0;
+  }
+  
+  &__body {
+    margin-bottom: rem(16);
+  }
+  
+  &__row {
+    @include flex(row, space-between, center);
+    padding: rem(8) 0;
+    border-bottom: 1px dashed #e5e7eb;
+    
+    @include dark {
+      border-bottom-color: $dark-border;
+    }
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  &__label {
+    font-size: $fs-sm;
+    color: tint($neutral, 40%);
+    
+    @include dark {
+      color: rgba($dark-text, 0.5);
+    }
+  }
+  
+  &__value {
+    font-size: $fs-sm;
+    color: $neutral;
+    font-weight: $fw-medium;
+    
+    @include dark {
+      color: rgba($dark-text, 0.9);
+    }
+  }
+  
+  &__footer {
+    @include flex(row, flex-end, center, rem(8));
+    padding-top: rem(16);
+    border-top: 1px solid #e5e7eb;
+    
+    @include dark {
+      border-top-color: $dark-border;
+    }
+  }
+}
+
+// Tabla responsive: ocultar en móvil, mostrar cards
+@include sm {
+  .table-container {
+    display: block;
+  }
+  
+  .mobile-card-list {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .table-container {
+    display: none;
+  }
+  
+  .mobile-card-list {
+    display: block;
+  }
+}
+
+// Paginación
+.pagination {
+  @include flex(row, center, center, rem(8));
+  margin-top: rem(24);
+  
+  &__btn {
+    @include square(rem(40));
+    @include flex(row, center, center);
+    @include rounded(md);
+    border: 1px solid #e5e7eb;
+    background-color: white;
+    color: $neutral;
+    cursor: pointer;
+    @include transition(all);
+    
+    @include dark {
+      background-color: $dark-bg;
+      border-color: $dark-border;
+      color: $dark-text;
+    }
+    
+    &:hover:not(:disabled) {
+      border-color: $primary;
+      color: $primary;
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    &--active {
+      background-color: $primary;
+      border-color: $primary;
+      color: white;
+      
+      &:hover {
+        background-color: shade($primary, 10%);
+      }
+    }
+  }
+  
+  &__info {
+    padding: 0 rem(16);
+    font-size: $fs-sm;
+    color: tint($neutral, 30%);
+    
+    @include dark {
+      color: rgba($dark-text, 0.6);
+    }
+  }
+}

@@ -1,0 +1,157 @@
+syntax = "proto3";
+package user;
+
+service UserService {
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Me(MeRequest) returns (UserProfile);
+  rpc LoginWithGoogle(GoogleLoginRequest) returns (LoginResponse);
+  rpc Register(RegisterRequest) returns (LoginResponse);
+  rpc GetUserById(GetUserByIdRequest) returns (UserProfile);
+  rpc GetUserByUsername(GetUserByUsernameRequest) returns (UserProfile);
+  rpc UpdateUser(UpdateUserRequest) returns (UserProfile);
+  rpc SendComment(SendCommentRequest) returns (SendCommentResponse);
+  rpc RequestCreateCommunity(RequestCreateCommunityRequest) returns (RequestAcceptedResponse);
+  rpc RequestJoinCommunity(RequestJoinCommunityRequest) returns (RequestAcceptedResponse);
+  rpc RequestAddAdmin(RequestAdminRoleRequest) returns (RequestAcceptedResponse);
+  rpc RequestRemoveAdmin(RequestAdminRoleRequest) returns (RequestAcceptedResponse);
+  rpc RequestCreateCause(RequestCreateCauseRequest) returns (RequestAcceptedResponse);
+  rpc RequestCreateAction(RequestCreateActionRequest) returns (RequestAcceptedResponse);
+  rpc RequestJoinAction(RequestJoinActionRequest) returns (RequestAcceptedResponse);
+} 
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message RegisterRequest {
+  string name = 1;
+  string surname = 2;
+  optional string surname2 = 3;
+  string email = 4;
+  string username = 5;
+  string birthdate = 6;
+  string password = 7;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  UserProfile user = 2;
+}
+
+message MeRequest {}
+
+message UserProfile {
+  string id = 1;
+  string email = 2;
+  string username = 3;
+  string name = 4;
+  string surname = 5;
+  optional string surname2 = 6;
+  string birthdate = 7;
+  optional string user_icon_url = 8;
+}
+
+message GoogleLoginRequest {
+  string email = 1;
+  string google_id = 2;
+  string name = 3;
+  string surname = 4;
+  string picture = 5;
+  optional string birthdate = 6;
+}
+
+message GetUserByIdRequest {
+  string id = 1;
+}
+
+message GetUserByUsernameRequest {
+  string username = 1;
+}
+
+message UpdateUserRequest {
+  optional string name = 1;
+  optional string surname = 2;
+  optional string surname2 = 3;
+  optional string username = 4;
+  optional string birthdate = 5;
+}
+
+message SendCommentRequest {
+  string community_id = 1;
+  string content = 2;
+}
+
+message SendCommentResponse {
+  string id = 1;
+  string content = 2;
+  string user_id = 3;
+  string username = 4;
+  string timestamp = 5;
+}
+
+message RequestAcceptedResponse {
+  bool success = 1;
+  string message = 2;
+  optional string request_id = 3;
+}
+
+message CommunityDataRequest {
+  string name = 1;
+  string description = 2;
+  string ubi = 3;
+  optional string banner_url = 4;
+}
+
+message RequestCreateCommunityRequest {
+  string user_id = 1;
+  string user_name = 2;
+  string user_email = 3;
+  CommunityDataRequest community_data = 4;
+}
+
+message RequestJoinCommunityRequest {
+  string community_id = 1;
+  string user_id = 2;
+  string name = 3;
+}
+
+message RequestAdminRoleRequest {
+  string community_id = 1;
+  string user_id = 2;
+  string requested_by = 3;
+}
+
+message RequestCreateCauseRequest {
+  string community_id = 1;
+  string requester_id = 2;
+  string name = 3;
+  string description = 4;
+  string ubi = 5;
+  string deadline = 6;
+  repeated string objectives = 7;
+  repeated string ods = 8;
+}
+
+message ActionDataRequest {
+  string name = 1;
+  string description = 2;
+  string ubi = 3;
+  string type = 4;
+  string start_date = 5;
+  string end_date = 6;
+}
+
+message RequestCreateActionRequest {
+  string community_id = 1;
+  string cause_id = 2;
+  string requester_id = 3;
+  ActionDataRequest action_data = 4;
+}
+
+message RequestJoinActionRequest {
+  string community_id = 1;
+  string cause_id = 2;
+  string action_id = 3;
+  string user_id = 4;
+}

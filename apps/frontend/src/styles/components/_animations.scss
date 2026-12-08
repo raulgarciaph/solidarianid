@@ -1,0 +1,320 @@
+// ============================================
+// ANIMACIONES Y TRANSICIONES - ESTILO LINKEDIN (SUTILES)
+// ============================================
+
+// Clases de utilidad para animaciones - más sutiles
+.animate-fadeIn {
+  animation: fadeIn 300ms ease-out forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 300ms ease-out forwards;
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown 300ms ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 300ms ease-out forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 300ms ease-out forwards;
+}
+
+// Eliminadas animaciones llamativas
+.animate-float,
+.animate-pulse {
+  animation: none;
+}
+
+// Delays de animación - más cortos
+@for $i from 1 through 10 {
+  .animate-delay-#{$i * 100},
+  .stagger-#{$i} {
+    animation-delay: #{$i * 50}ms;
+  }
+}
+
+// Skeleton loading - simplificado
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    $bg-secondary 25%,
+    $bg-tertiary 50%,
+    $bg-secondary 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  
+  &--text {
+    height: rem(14);
+    width: 100%;
+    margin-bottom: rem(8);
+    
+    &:last-child {
+      width: 70%;
+    }
+  }
+  
+  &--title {
+    height: rem(24);
+    width: 60%;
+    margin-bottom: rem(12);
+  }
+  
+  &--avatar {
+    width: rem(40);
+    height: rem(40);
+    border-radius: 50%;;
+  }
+  
+  &--card {
+    height: rem(200);
+    width: 100%;
+  }
+  
+  &--button {
+    height: rem(44);
+    width: rem(120);
+  }
+}
+
+// Transiciones de página
+.page-transition {
+  &-enter {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  
+  &-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
+  }
+  
+  &-exit {
+    opacity: 1;
+  }
+  
+  &-exit-active {
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+  }
+}
+
+// Hover effects
+.hover-scale {
+  @include transition(transform);
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.hover-lift {
+  @include transition(transform box-shadow);
+  
+  &:hover {
+    transform: translateY(-4px);
+    @include shadow(3);
+  }
+}
+
+.hover-glow-primary {
+  @include hover-glow($primary);
+}
+
+.hover-glow-secondary {
+  @include hover-glow($secondary);
+}
+
+.hover-glow-accent {
+  @include hover-glow($accent);
+}
+
+// Ripple effect
+.ripple {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    @include rounded(full);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+  
+  &:active::after {
+    width: 200%;
+    padding-bottom: 200%;
+    opacity: 1;
+    transition: width 0s, padding-bottom 0s, opacity 0s;
+    animation: rippleEffect 600ms ease-out forwards;
+  }
+}
+
+@keyframes rippleEffect {
+  0% {
+    width: 0;
+    padding-bottom: 0;
+    opacity: 0.5;
+  }
+  100% {
+    width: 200%;
+    padding-bottom: 200%;
+    opacity: 0;
+  }
+}
+
+// Loading spinner
+.spinner {
+  @include circle(rem(40));
+  border: 3px solid rgba($primary, 0.2);
+  border-top-color: $primary;
+  animation: spin 800ms linear infinite;
+  
+  &--sm {
+    @include circle(rem(24));
+    border-width: 2px;
+  }
+  
+  &--lg {
+    @include circle(rem(56));
+    border-width: 4px;
+  }
+  
+  &--white {
+    border-color: rgba(255, 255, 255, 0.2);
+    border-top-color: white;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Progress bar animado
+.progress-bar {
+  height: rem(8);
+  background-color: #e5e7eb;
+  @include rounded(full);
+  overflow: hidden;
+  
+  @include dark {
+    background-color: $dark-border;
+  }
+  
+  &__fill {
+    height: 100%;
+    @include gradient(to right, $primary, $secondary);
+    @include rounded(full);
+    @include transition(width, 500ms, ease-out);
+  }
+  
+  &--animated .progress-bar__fill {
+    animation: progressPulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// Bounce indicator
+.bounce-indicator {
+  @include flex(row, center, center, rem(6));
+  
+  span {
+    @include circle(rem(8));
+    background-color: $primary;
+    animation: bounce 1.4s ease-in-out infinite;
+    
+    &:nth-child(1) { animation-delay: 0s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Toast/Notification animations
+.toast-enter {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.toast-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 300ms ease-out;
+}
+
+.toast-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-exit-active {
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 200ms ease-in;
+}
+
+// Modal animations
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  @include transition(all, 300ms);
+  
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.modal-content {
+  transform: scale(0.95) translateY(20px);
+  opacity: 0;
+  @include transition(all, 300ms);
+  
+  .modal-backdrop.is-visible & {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+// Stagger animation helper
+@for $i from 1 through 12 {
+  .stagger-#{$i} {
+    animation-delay: #{$i * 50}ms;
+  }
+}

@@ -1,0 +1,60 @@
+services:
+  # --- MongoDB (Port 27017) ---
+  mongo_db:
+    image: mongo:latest
+    container_name: SolidarianID_User_Service_Mongo
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - '27017:27017'
+    volumes:
+      - user_mongo_data:/data/db
+      - ./docker-config/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - user_service_network
+      - solidarian_network
+
+  # --- MySQL (Port 3306) ---
+  mysql_db:
+    image: mysql:8.0
+    container_name: SolidarianID_User_Service_MySQL
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${SQL_PASSWORD}
+      MYSQL_DATABASE: ${USER_SERVICE_SQL_DB}
+    ports:
+      - '3307:3306'
+    volumes:
+      - user_mysql_data:/var/lib/mysql
+      - ./docker-config/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - user_service_network
+      - solidarian_network
+
+  # --- Redis (Port 6379) ---
+  redis:
+    image: redis:latest
+    container_name: SolidarianID_User_Service_Redis
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes:
+      - user_redis_data:/data
+    command: ['redis-server', '--appendonly', 'yes']
+    networks:
+      - user_service_network
+      - solidarian_network
+
+volumes:
+  user_mongo_data:
+  user_mysql_data:
+  user_redis_data:
+
+networks:
+  user_service_network:
+    driver: bridge
+  solidarian_network:
+    name: solidarian_network
+    external: true

@@ -1,0 +1,80 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type MonthlyRegistrationType {
+  """Number of registrations in this month"""
+  count: Int!
+
+  """Month in YYYY-MM format"""
+  month: String!
+}
+
+type Mutation {
+  """Permanently delete a user by ID"""
+  deleteUser(id: ID!): Boolean!
+}
+
+input PaginationInput {
+  """Number of items per page"""
+  limit: Int = 10
+
+  """Page number (0-based)"""
+  page: Int = 0
+}
+
+type Query {
+  """Get a user by their unique username"""
+  userByUsername(username: String!): UserType!
+
+  """Get user statistics for the dashboard"""
+  userStats: UserStatsType!
+
+  """Get all users with optional pagination"""
+  users(pagination: PaginationInput): [UserType!]!
+}
+
+type UserNameType {
+  """First name of the user"""
+  name: String!
+
+  """First surname of the user"""
+  surname: String!
+
+  """Second surname of the user (optional)"""
+  surname2: String
+}
+
+type UserStatsType {
+  """Monthly registration history for the last 6 months"""
+  registrationsByMonth: [MonthlyRegistrationType!]!
+
+  """Number of users registered this month"""
+  thisMonth: Int!
+
+  """Total number of registered users"""
+  total: Int!
+}
+
+type UserType {
+  """The birthdate of the user in ISO 8601 format"""
+  birthdate: String!
+
+  """The email address of the user"""
+  email: String!
+
+  """The unique identifier of the user"""
+  id: ID!
+
+  """URI of the user resource"""
+  location: String
+
+  """The name of the user"""
+  name: UserNameType!
+
+  """URL of the user icon (optional)"""
+  userIconUrl: String
+
+  """The unique username of the user"""
+  username: String!
+}

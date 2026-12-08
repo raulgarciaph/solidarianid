@@ -1,0 +1,10 @@
+version: '2.4'
+
+services: {}
+
+networks:
+  frontend_network:
+    driver: bridge
+  solidarian_network:
+    name: solidarian_network
+    external: true

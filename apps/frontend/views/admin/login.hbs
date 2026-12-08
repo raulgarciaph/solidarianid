@@ -1,0 +1,285 @@
+<section class="hero-section" style="min-height: 100vh;">
+
+  <div class="hero-decoration hero-decoration--1"></div>
+  <div class="hero-decoration hero-decoration--2"></div>
+  
+  <div class="form-container animate-fadeInUp">
+
+    <header class="form-header">
+      <div class="form-header__logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+        </svg>
+      </div>
+      <h1 class="form-header__title">SolidarianID</h1>
+      <p class="form-header__subtitle">Panel de Administración</p>
+    </header>
+
+    {{#if error}}
+    <div class="form-alert form-alert--error">
+      <svg class="form-alert__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div class="form-alert__content">
+        <span class="form-alert__message">{{error}}</span>
+      </div>
+    </div>
+    {{/if}}
+
+    <form id="loginForm" method="POST" action="/admin/login">
+      <div class="form-field">
+        <label class="form-field__label" for="email">
+          Correo Electrónico
+          <span class="required">*</span>
+        </label>
+        <div class="input-with-icon">
+          <span class="input-with-icon__icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+            </svg>
+          </span>
+          <input 
+            type="email" 
+            name="email"
+            id="email"
+            placeholder="admin@ejemplo.com" 
+            class="input-with-icon__input"
+            required
+            autocomplete="email"
+          />
+        </div>
+        <span class="form-field__error hidden" id="emailError"></span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-field__label" for="password">
+          Contraseña
+          <span class="required">*</span>
+        </label>
+        <div class="input-with-icon">
+          <span class="input-with-icon__icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </span>
+          <input 
+            type="password" 
+            name="password"
+            id="password"
+            placeholder="••••••••" 
+            class="input-with-icon__input"
+            required
+            minlength="8"
+            maxlength="128"
+            autocomplete="current-password"
+          />
+        </div>
+        <span class="form-field__error hidden" id="passwordError"></span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="form-btn form-btn--primary form-btn--full">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+          </svg>
+          Iniciar Sesión
+        </button>
+      </div>
+    </form>
+
+    <div class="form-divider">
+      <span class="form-divider__text">O</span>
+    </div>
+
+    <footer class="form-footer" style="border-top: none; padding-top: 0;">
+      <p class="form-footer__text">
+        ¿No tienes cuenta? 
+        <a href="/admin/register" class="form-footer__link">Regístrate aquí</a>
+      </p>
+      <p class="form-footer__text" style="margin-top: 0.75rem;">
+        <a href="/home" class="form-footer__link">← Volver al inicio</a>
+      </p>
+    </footer>
+  </div>
+
+  <p class="hero-secondary-text" style="position: absolute; bottom: 2rem; left: 0; right: 0; text-align: center;">
+    SolidarianID © 2026 - Plataforma de Gestión Solidaria
+  </p>
+</section>
+
+<script>
+
+  const validators = {
+    validateEmail: (email) => {
+      if (!email || email.trim().length === 0) return false;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isValid = emailRegex.test(email.trim());
+      if (!isValid) return false;
+      const parts = email.trim().split('@');
+      if (parts.length !== 2) return false;
+      const [localPart, domain] = parts;
+      if (localPart.startsWith('.') || localPart.endsWith('.')) return false;
+      if (localPart.includes('..') || domain.includes('..')) return false;
+      if (!domain.includes('.')) return false;
+      if (domain.startsWith('-') || domain.endsWith('-')) return false;
+      return true;
+    },
+    validatePassword: (password) => {
+      if (!password || password.length === 0) return false;
+      if (password.length < 8) return false;
+      if (password.length > 128) return false;
+      return true;
+    }
+  };
+
+  const form = document.getElementById('loginForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+
+  function showError(elementId, message) {
+    const errorEl = document.getElementById(elementId);
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+  }
+
+  function hideError(elementId) {
+    const errorEl = document.getElementById(elementId);
+    errorEl.textContent = '';
+    errorEl.classList.add('hidden');
+  }
+
+  function validateEmail() {
+    const email = emailInput.value;
+    hideError('emailError');
+    if (!email) {
+      showError('emailError', 'El correo electrónico es requerido');
+      return false;
+    }
+    if (!validators.validateEmail(email)) {
+      showError('emailError', 'El formato del correo electrónico no es válido');
+      return false;
+    }
+    return true;
+  }
+
+  function validatePassword() {
+    const password = passwordInput.value;
+    hideError('passwordError');
+    if (!password) {
+      showError('passwordError', 'La contraseña es requerida');
+      return false;
+    }
+    if (password.length < 8) {
+      showError('passwordError', 'La contraseña debe tener al menos 8 caracteres');
+      return false;
+    }
+    if (password.length > 128) {
+      showError('passwordError', 'La contraseña es demasiado larga');
+      return false;
+    }
+    return true;
+  }
+
+  emailInput.addEventListener('blur', validateEmail);
+  passwordInput.addEventListener('blur', validatePassword);
+
+  emailInput.addEventListener('input', () => { if (emailInput.value) hideError('emailError'); });
+  passwordInput.addEventListener('input', () => { if (passwordInput.value) hideError('passwordError'); });
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const isEmailValid = validateEmail();
+    const isPasswordValid = validatePassword();
+    
+    if (!isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <div class="spinner spinner--sm spinner--white"></div>
+      Iniciando sesión...
+    `;
+
+    try {
+      const response = await fetch('/admin/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: emailInput.value.trim(),
+          password: passwordInput.value
+        })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        if (result.data && result.data.access_token) {
+          localStorage.setItem('admin_token', result.data.access_token);
+          localStorage.setItem('admin_user', JSON.stringify(result.data.user));
+        }
+
+        submitBtn.classList.remove('form-btn--primary');
+        submitBtn.classList.add('form-btn--success');
+        submitBtn.innerHTML = `
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          ¡Sesión iniciada!
+        `;
+        submitBtn.style.backgroundColor = '#10b981';
+        
+        setTimeout(() => {
+          window.location.href = '/admin/dashboard';
+        }, 1000);
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+
+        let alertEl = document.querySelector('.form-alert--error');
+        if (!alertEl) {
+          alertEl = document.createElement('div');
+          alertEl.className = 'form-alert form-alert--error animate-fadeIn';
+          alertEl.innerHTML = `
+            <svg class="form-alert__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="form-alert__content">
+              <span class="form-alert__message">${result.error || 'Error al iniciar sesión'}</span>
+            </div>
+          `;
+          form.parentNode.insertBefore(alertEl, form);
+        } else {
+          alertEl.querySelector('.form-alert__message').textContent = result.error || 'Error al iniciar sesión';
+        }
+      }
+    } catch (error) {
+      console.error('Error de red:', error);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+      
+      let alertEl = document.querySelector('.form-alert--error');
+      if (!alertEl) {
+        alertEl = document.createElement('div');
+        alertEl.className = 'form-alert form-alert--error animate-fadeIn';
+        alertEl.innerHTML = `
+          <svg class="form-alert__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="form-alert__content">
+            <span class="form-alert__message">Error de conexión. Verifica que el servidor esté activo.</span>
+          </div>
+        `;
+        form.parentNode.insertBefore(alertEl, form);
+      } else {
+        alertEl.querySelector('.form-alert__message').textContent = 'Error de conexión. Verifica que el servidor esté activo.';
+      }
+    }
+  });
+</script>

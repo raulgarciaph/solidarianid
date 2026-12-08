@@ -1,0 +1,479 @@
+@use 'sass:math';
+@use 'sass:color';
+
+@import './variables/colors';
+@import './variables/typography';
+@import './variables/breakpoints';
+
+// ============================================
+// FUNCIONES SASS
+// ============================================
+
+// Función para convertir píxeles a rem
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+// Función para ajustar opacidad de color
+@function rgba-color($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+// Función para oscurecer un color
+@function shade($color, $percentage) {
+  @return color.mix(black, $color, $percentage);
+}
+
+// Función para aclarar un color
+@function tint($color, $percentage) {
+  @return color.mix(white, $color, $percentage);
+}
+
+// Función para calcular contraste de texto
+@function contrast-color($bg-color) {
+  $luminance: (red($bg-color) * 0.299 + green($bg-color) * 0.587 + blue($bg-color) * 0.114);
+  @if $luminance > 128 {
+    @return #1a1a2e;
+  } @else {
+    @return #ffffff;
+  }
+}
+
+// ============================================
+// MIXINS DE LAYOUT
+// ============================================
+
+// Mixin para flexbox
+@mixin flex($direction: row, $justify: center, $align: center, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+// Mixin para grid
+@mixin grid($columns: 1, $gap: 1rem, $auto-rows: auto) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+  grid-auto-rows: $auto-rows;
+}
+
+// Mixin para grid responsivo automático
+@mixin auto-grid($min-width: 280px, $gap: 1.5rem) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Mixin para centrado absoluto
+@mixin center-absolute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Mixin para centrado flex
+@mixin center-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Mixin para container responsivo
+@mixin container($max-width: 1280px) {
+  width: 100%;
+  max-width: $max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: rem(16);
+  padding-right: rem(16);
+  
+  @include md {
+    padding-left: rem(24);
+    padding-right: rem(24);
+  }
+}
+
+// ============================================
+// MIXINS DE EFECTOS VISUALES
+// ============================================
+
+// Mixin para sombras
+@mixin shadow($level: 1) {
+  @if $level == 1 {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  } @else if $level == 2 {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  } @else if $level == 3 {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  } @else if $level == 4 {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  } @else if $level == 5 {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+// Mixin para sombra con color
+@mixin colored-shadow($color, $opacity: 0.35) {
+  box-shadow: 0 10px 40px -10px rgba($color, $opacity);
+}
+
+// Mixin para bordes redondeados
+@mixin rounded($size: md) {
+  @if $size == none {
+    border-radius: 0;
+  } @else if $size == sm {
+    border-radius: 0.25rem;
+  } @else if $size == md {
+    border-radius: 0.5rem;
+  } @else if $size == lg {
+    border-radius: 0.75rem;
+  } @else if $size == xl {
+    border-radius: 1rem;
+  } @else if $size == 2xl {
+    border-radius: 1.5rem;
+  } @else if $size == full {
+    border-radius: 9999px;
+  }
+}
+
+// Mixin para gradientes
+@mixin gradient($direction: to right, $start-color: $primary, $end-color: $secondary) {
+  background: linear-gradient($direction, $start-color, $end-color);
+}
+
+// Mixin para gradiente de texto
+@mixin gradient-text($direction: to right, $start-color: $primary, $end-color: $secondary) {
+  background: linear-gradient($direction, $start-color, $end-color);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Mixin para overlay con gradiente
+@mixin overlay-gradient($direction: to bottom, $start-opacity: 0, $end-opacity: 0.8, $color: #000) {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient($direction, rgba($color, $start-opacity), rgba($color, $end-opacity));
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+// Mixin para glassmorphism
+@mixin glass($blur: 10px, $opacity: 0.1) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+// ============================================
+// MIXINS DE TIPOGRAFÍA
+// ============================================
+
+// Mixin para truncar texto
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Mixin para texto responsive
+@mixin fluid-text($min-size: 1rem, $max-size: 2rem, $min-width: 320px, $max-width: 1200px) {
+  font-size: clamp(#{$min-size}, calc(#{$min-size} + (#{$max-size} - #{$min-size}) * ((100vw - #{$min-width}) / (#{$max-width} - #{$min-width}))), #{$max-size});
+}
+
+// Mixin para títulos hero
+@mixin hero-title {
+  @include fluid-text(2.5rem, 4.5rem);
+  font-weight: $fw-bold;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// Mixin para subtítulos
+@mixin subtitle {
+  @include fluid-text(1.125rem, 1.5rem);
+  font-weight: $fw-normal;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+// ============================================
+// MIXINS DE ANIMACIÓN
+// ============================================
+
+// Mixin para transiciones suaves
+@mixin transition($props: all, $duration: 300ms, $timing: ease-in-out) {
+  transition: $props $duration $timing;
+}
+
+// Mixin para animación hover de escala
+@mixin hover-lift($scale: 1.02, $shadow-level: 3) {
+  @include transition(transform box-shadow, 250ms);
+  
+  &:hover {
+    transform: translateY(-4px) scale($scale);
+    @include shadow($shadow-level);
+  }
+  
+  &:active {
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+// Mixin para hover con brillo
+@mixin hover-glow($color: $primary) {
+  @include transition(box-shadow, 300ms);
+  
+  &:hover {
+    box-shadow: 0 0 20px rgba($color, 0.4), 0 0 40px rgba($color, 0.2);
+  }
+}
+
+// Mixin para animación de entrada
+@mixin animate-in($delay: 0ms) {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 600ms ease-out forwards;
+  animation-delay: $delay;
+}
+
+// Mixin para pulse
+@mixin pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+// ============================================
+// MIXINS DE MODO OSCURO
+// ============================================
+
+// Mixin para modo oscuro
+@mixin dark {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+  
+  [data-theme="dark"] & {
+    @content;
+  }
+}
+
+// Mixin para aplicar estilos en modo claro
+@mixin light {
+  @media (prefers-color-scheme: light) {
+    @content;
+  }
+  
+  [data-theme="light"] & {
+    @content;
+  }
+}
+
+// ============================================
+// MIXINS DE COMPONENTES
+// ============================================
+
+// Mixin para botón base
+@mixin button-base($padding-x: rem(24), $padding-y: rem(12)) {
+  @include rounded(lg);
+  @include transition(all, 200ms);
+  @include flex(row, center, center, rem(8));
+  padding: $padding-y $padding-x;
+  font-weight: $fw-semibold;
+  font-size: $fs-base;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  
+  &:hover {
+    transform: translateY(-2px);
+    @include shadow(2);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Mixin para tarjetas
+@mixin card-base {
+  @include rounded(xl);
+  @include shadow(2);
+  @include transition(transform box-shadow, 250ms);
+  background-color: white;
+  overflow: hidden;
+  
+  @include dark {
+    background-color: $dark-bg;
+    border: 1px solid $dark-border;
+  }
+  
+  &:hover {
+    @include shadow(3);
+  }
+}
+
+// Mixin para inputs de formulario
+@mixin input-base {
+  width: 100%;
+  padding: rem(14) rem(18);
+  border: 2px solid #e5e7eb;
+  @include rounded(lg);
+  @include transition(border-color box-shadow, 200ms);
+  font-family: $font-family-base;
+  font-size: $fs-base;
+  background-color: white;
+  
+  &::placeholder {
+    color: #9ca3af;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+  }
+  
+  &:disabled {
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+  }
+  
+  @include dark {
+    background-color: shade($dark-bg, 10%);
+    border-color: $dark-border;
+    color: $dark-text;
+    
+    &:focus {
+      border-color: $primary;
+    }
+  }
+}
+
+// ============================================
+// MIXINS DE ASPECTOS Y TAMAÑOS
+// ============================================
+
+// Mixin para aspect ratio
+@mixin aspect-ratio($width: 16, $height: 9) {
+  aspect-ratio: math.div($width, $height);
+}
+
+// Mixin para tamaño cuadrado
+@mixin square($size) {
+  width: $size;
+  height: $size;
+}
+
+// Mixin para círculo
+@mixin circle($size) {
+  @include square($size);
+  @include rounded(full);
+}
+
+// ============================================
+// KEYFRAMES DE ANIMACIÓN
+// ============================================
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

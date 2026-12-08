@@ -1,0 +1,27 @@
+services:
+  # --- MySQL (Port 3306) ---
+  mysql_db:
+    image: mysql:8.0
+    container_name: SolidarianID_Admin_Service_MySQL
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${SQL_PASSWORD}
+      MYSQL_DATABASE: ${ADMIN_SERVICE_SQL_DB}
+    ports:
+      - '3308:3306'
+    volumes:
+      - admin_mysql_data:/var/lib/mysql
+      - ./docker-config/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - admin_service_network
+      - solidarian_network
+
+volumes:
+  admin_mysql_data:
+
+networks:
+  admin_service_network:
+    driver: bridge
+  solidarian_network:
+    name: solidarian_network
+    external: true
